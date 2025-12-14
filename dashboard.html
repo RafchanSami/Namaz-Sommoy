@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Namaz Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="manifest" href="manifest.json">
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</head>
+<body>
+
+  <div class="app">
+    <h2 id="welcome"></h2>
+
+    <select id="city">
+      <option value="Dhaka">ঢাকা</option>
+      <option value="Chittagong">চট্টগ্রাম</option>
+      <option value="Rajshahi">রাজশাহী</option>
+      <option value="Khulna">খুলনা</option>
+      <option value="Sylhet">সিলেট</option>
+    </select>
+
+    <button onclick="getTimings()">নামাজের সময় দেখাও</button>
+
+    <ul id="times">
+        <h3>🔕 নামাজ নোটিফিকেশন</h3>
+<label><input type="checkbox" checked onchange="toggleMute('Fajr')"> ফজর</label><br>
+<label><input type="checkbox" checked onchange="toggleMute('Dhuhr')"> যোহর</label><br>
+<label><input type="checkbox" checked onchange="toggleMute('Asr')"> আসর</label><br>
+<label><input type="checkbox" checked onchange="toggleMute('Maghrib')"> মাগরিব</label><br>
+<label><input type="checkbox" checked onchange="toggleMute('Isha')"> এশা</label>
+
+<h3>🧭 কিবলা দিক</h3>
+<button onclick="getQibla()">কিবলা দেখাও</button>
+<p id="qibla">কিবলা দেখানো হয়নি</p>
+
+
+<h3>🌙 রমজান সময়</h3>
+<button onclick="getRamadan()">সেহরি / ইফতার দেখাও</button>
+<p id="ramadan">সময় দেখা হয়নি</p>
+
+    </ul>
+  </div>
+
+  <audio id="azan" src="azan.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

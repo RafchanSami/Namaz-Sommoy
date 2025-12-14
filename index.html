@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Namaz App</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="manifest" href="manifest.json">
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</head>
+<body>
+
+  <div class="app">
+    <h2>🕌 Namaz Time App</h2>
+    <input type="text" id="username" placeholder="আপনার নাম লিখুন">
+    <button onclick="goDashboard()">এগিয়ে যান</button>
+  </div>
+
+  <script>
+    function goDashboard() {
+      const name = document.getElementById("username").value;
+      if (!name) {
+        alert("দয়া করে নাম লিখুন");
+        return;
+      }
+      localStorage.setItem("username", name);
+      window.location.href = "dashboard.html";
+    }
+  </script>
+
+</body>
+</html>
